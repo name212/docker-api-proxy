@@ -114,6 +114,7 @@ release/local: clean/release go/test release/build common/release ## Prepare loc
 release/local/deploy/amd64: ## Copy linux/amd64 tar release to remote host to /home/$REMOTE_USER/
 	@##~ REMOTE_USER=NAME - remote user name
 	@##~ REMOTE_IP=IP - remote IP to copy
+	@##~ REMOTE_PORT=PORT - remote port to copy. Optional. By default, 22
 	@${INCLUDE_ECHO} \
 	if [ -z "$$REMOTE_USER" ]; then \
 		exit_with_err "REMOTE_USER not passed"; \
@@ -121,11 +122,15 @@ release/local/deploy/amd64: ## Copy linux/amd64 tar release to remote host to /h
 	if [ -z "$$REMOTE_IP" ]; then \
 		exit_with_err "REMOTE_IP not passed"; \
 	fi; \
+	port="22"; \
+	if [ -n "$${REMOTE_PORT:-}" ]; then \
+		port="$$REMOTE_PORT"; \
+	fi; \
 	release_file="$(CURDIR)/.release/docker-api-proxy-local/docker-api-proxy-linux-amd64.tar.gz"; \
 	if [ ! -f "$$release_file" ]; then \
 		exit_with_err "Release file '$$release_file' not found or not file"; \
 	fi; \
-	scp "$$release_file" "$${REMOTE_USER}@$${REMOTE_IP}:/home/$${REMOTE_USER}/"
+	scp -P "$$port" "$$release_file" "$${REMOTE_USER}@$${REMOTE_IP}:/home/$${REMOTE_USER}/"
 
 release/local/build-and-deploy/amd64: release/local release/local/deploy/amd64 ## Build and deploy linux/amd64 release to remote
 	@##~ REMOTE_USER=NAME - remote user name
