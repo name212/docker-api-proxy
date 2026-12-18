@@ -114,7 +114,8 @@ release/build: export GO_BUILD_VARIABLES = ${BUILD_VARIABLES_VERSION}
 release/build: go/build/linux/all ## Build release binaries
 
 _release/prepare/artifacts:
-	@cp -R $(CURDIR)/install "$$RELEASE_GO_ARTIFACTS_DIR"
+	@cp -R $(CURDIR)/install "$$RELEASE_GO_ARTIFACTS_DIR" && \
+	cp $(CURDIR)/README.md "$$RELEASE_GO_ARTIFACTS_DIR/README.md"
 
 release/local: export RELEASE_NAME = docker-api-proxy-local
 release/local: export ADDITIONAL_ARTIFACTS_DIR = $(CURDIR)/install
