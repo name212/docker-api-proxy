@@ -18,8 +18,8 @@ Acts as an HTTP/Unix-socket proxy in front of `/run/docker.sock` (or a TCP Docke
 
 Pre-built release bundles (containing the `docker-api-proxy` binary, `install.sh`, `docker-api-proxy-prepare-user.sh`, systemd service, and default configs) are available on the [Releases](https://github.com/name212/docker-api-proxy/releases "docker-api-proxy GitHub Releases") page:
 
-- [**Linux amd64:**](https://github.com/name212/docker-api-proxy/releases/download/v0.3.0/docker-api-proxy-linux-amd64.tar.gz) - `https://github.com/name212/docker-api-proxy/releases/download/v0.3.0/docker-api-proxy-linux-amd64.tar.gz`
-- [**Linux arm64:**](https://github.com/name212/docker-api-proxy/releases/download/v0.3.0/docker-api-proxy-linux-arm64.tar.gz) - `https://github.com/name212/docker-api-proxy/releases/download/v0.3.0/docker-api-proxy-linux-arm64.tar.gz`
+- [**Linux amd64:**](https://github.com/name212/docker-api-proxy/releases/download/v0.4.0/docker-api-proxy-linux-amd64.tar.gz) - `https://github.com/name212/docker-api-proxy/releases/download/v0.4.0/docker-api-proxy-linux-amd64.tar.gz`
+- [**Linux arm64:**](https://github.com/name212/docker-api-proxy/releases/download/v0.4.0/docker-api-proxy-linux-arm64.tar.gz) - `https://github.com/name212/docker-api-proxy/releases/download/v0.4.0/docker-api-proxy-linux-arm64.tar.gz`
 
 ---
 
@@ -30,7 +30,7 @@ Pre-built release bundles (containing the `docker-api-proxy` binary, `install.sh
 ### 1. Download and extract the release bundle (as `root`)
 
 ```bash
-VERSION="v0.3.0"
+VERSION="v0.4.0"
 ARCH="amd64" # or arm64
 
 mkdir -p /tmp/docker-api-proxy
