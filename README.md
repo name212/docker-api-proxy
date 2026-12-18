@@ -18,8 +18,8 @@ Acts as an HTTP/Unix-socket proxy in front of `/run/docker.sock` (or a TCP Docke
 
 Pre-built release bundles (containing the `docker-api-proxy` binary, `install.sh`, `docker-api-proxy-prepare-user.sh`, systemd service, and default configs) are available on the [Releases](https://github.com/name212/docker-api-proxy/releases "docker-api-proxy GitHub Releases") page:
 
-- **Linux amd64:** `https://github.com/name212/docker-api-proxy/releases/download/v0.2.0/docker-api-proxy-linux-amd64.tar.gz`
-- **Linux arm64:** `https://github.com/name212/docker-api-proxy/releases/download/v0.2.0/docker-api-proxy-linux-arm64.tar.gz`
+- [**Linux amd64:**](https://github.com/name212/docker-api-proxy/releases/download/v0.2.0/docker-api-proxy-linux-amd64.tar.gz) - `https://github.com/name212/docker-api-proxy/releases/download/v0.2.0/docker-api-proxy-linux-amd64.tar.gz`
+- [**Linux arm64:**](https://github.com/name212/docker-api-proxy/releases/download/v0.2.0/docker-api-proxy-linux-arm64.tar.gz) - `https://github.com/name212/docker-api-proxy/releases/download/v0.2.0/docker-api-proxy-linux-arm64.tar.gz`
 
 ---
 
@@ -57,14 +57,23 @@ sudo FORCE_DO=true ./install.sh
 
 ### 3. Configure users and tokens
 
-Edit `/etc/docker-api-proxy/users.conf.yaml` (must remain owned by `root:root` with mode `0600`) and restart the service:
+Edit `/etc/docker-api-proxy/users.conf.yaml` (must remain owned by `root:root` with mode `0600`).
+
+**Note:** Whenever you modify the application config (`/etc/docker-api-proxy/app.conf.yaml`) or the users/roles config (`/etc/docker-api-proxy/users.conf.yaml`), you must restart the systemd service for the changes to take effect:
 
 ```bash
 sudo chmod 600 /etc/docker-api-proxy/users.conf.yaml
 sudo systemctl restart docker-api-proxy.service
 ```
 
----
+
+### 4. View service logs
+
+To check proxy logs (including authentication and access denials):
+
+```bash
+sudo journalctl -u docker-api-proxy.service -f
+```
 
 ## Configuration
 
