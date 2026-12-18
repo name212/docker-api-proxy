@@ -6,7 +6,10 @@ on:
         description: 'Tag for create release'
         required: true
         type: string
-      
+
+env:
+  RELEASE_TAG_VERSION: ${{ inputs.tag }}
+
 jobs:
   release:
     name: "Release docker api proxy ${{ inputs.tag }}"
