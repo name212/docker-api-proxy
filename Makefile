@@ -99,8 +99,11 @@ test/run/docker: check/installed/docker ## Run docker cli cmd via proxy
 test/clean: ## Clean temp test directory
 	@rm -rfv "$(TEST_TMP_DIR)"
 
-release/build: export ADDITIONAL_ARTIFACTS_DIR = $(CURDIR)/install
 release/build: go/build/linux/all ## Build release binaries
+release/build: go/build/linux/all ## Build release binaries
+
+_release/prepare/artifacts:
+	@cp -R $(CURDIR)/install "$$RELEASE_GO_ARTIFACTS_DIR"
 
 release/local: export RELEASE_NAME = docker-api-proxy-local
 release/local: export ADDITIONAL_ARTIFACTS_DIR = $(CURDIR)/install
