@@ -1,0 +1,34 @@
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag for create release'
+        required: true
+        type: string
+      
+      notes:
+        description: 'Release notes'
+        required: true
+        type: string
+      
+jobs:
+  release:
+    name: "Release application"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+    - name: Release
+      uses: name212/action-dynamic-uses@81dc7108cd5145a4faec93ec0df1c643e34cbf79 # v4
+      with:
+        uses: 'dir:makefile-go/.github/actions/release'
+        with: |
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target_ref: "main"
+          project: "docker-api-proxy"
+          build_target: "release/build"
+          run_tests: "yes"
+          release_name: ${{ steps.release_name.outputs.tag }}
+          release_notes: ${{ inputs.notes }}
