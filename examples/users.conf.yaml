@@ -23,6 +23,22 @@ users:
   roles:
   - "healthChecker"
 
+- name: "Deployer"
+  token: "EXAMPLE-T0ken-3333"
+  ## Built-in role for docker compose deployments with minimal privileges:
+  ##   Allowed:
+  ##     - daemon ping, version, and info
+  ##     - images: inspect and pull (create)
+  ##     - networks: inspect, create, and delete
+  ##     - volumes: inspect and create
+  ##     - containers: inspect, create, lifecycle (start/stop/restart/kill/wait/rename), and delete
+  ##   Denied:
+  ##     - container exec, logs, attach, archive, stats, top
+  ##     - image build, push, and delete
+  ##     - volume delete
+  roles:
+  - "composeDeployer"
+
 ## If you need extend roles list, you can use customRoles map
 # customRoles:
 #   ## Key name in customRoles is role name
