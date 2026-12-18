@@ -2,26 +2,43 @@
 users:
    ## user name or description
    ## should be unique for all users in list 
-- name: "Admin"
-  ## Token for auth
-  ## should be unique for all users in list
-  ## Should be minimum 16 symbols
-  ## When we use docker cli you should pass this
-  ## token in header X-Auth-Token via DOCKER_CUSTOM_HEADERS env like:
-  ##   export DOCKER_CUSTOM_HEADERS="X-Auth-Token=EXAMPLE-T0Ken-1111"
-  ##   export DOCKER_HOST="path-to-docker-proxy-unix-socket-or-docker-proxy-address"
-  ##   docker image ls 
-  token: ""
+# - name: "Admin"
+#   ## Token for auth
+#   ## should be unique for all users in list
+#   ## Should be minimum 16 symbols
+#   ## When we use docker cli you should pass this
+#   ## token in header X-Auth-Token via DOCKER_CUSTOM_HEADERS env like:
+#   ##   export DOCKER_CUSTOM_HEADERS="X-Auth-Token=EXAMPLE-T0Ken-1111"
+#   ##   export DOCKER_HOST="path-to-docker-api-proxy-unix-socket-or-docker-api-proxy-address"
+#   ##   docker image ls 
+#   token: ""
 
-  ## roles for user. See ./docker-proxy -h for list of roles default roles
-  ## Also you can use roles from customRoles map
-  roles:
-  - "root"
+#   ## roles for user. See ./docker-api-proxy -h for list of roles default roles
+#   ## Also you can use roles from customRoles map
+#   roles:
+#   - "root"
 
 - name: "Checker"
-  token: ""
+  token: "Checker-T0ken-ag4P2va-1"
   roles:
   - "healthChecker"
+
+
+# - name: "Deployer"
+#   token: "EXAMPLE-T0ken-3333"
+#   ## Built-in role for docker compose deployments with minimal privileges:
+#   ##   Allowed:
+#   ##     - daemon ping, version, and info
+#   ##     - images: inspect and pull (create)
+#   ##     - networks: inspect, create, and delete
+#   ##     - volumes: inspect and create
+#   ##     - containers: inspect, create, lifecycle (start/stop/restart/kill/wait/rename), and delete
+#   ##   Denied:
+#   ##     - container exec, logs, attach, archive, stats, top
+#   ##     - image build, push, and delete
+#   ##     - volume delete
+#   roles:
+#   - "composeDeployer"
 
 ## If you need extend roles list, you can use customRoles map
 # customRoles:

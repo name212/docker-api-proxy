@@ -6,7 +6,7 @@
 set -Eeuo pipefail
 
 if [ -z "${CONST_PROXY_APP_CONF:-}" ]; then
-    CONST_PROXY_APP_CONF="/etc/docker-proxy/app.conf.yaml"
+    CONST_PROXY_APP_CONF="/etc/docker-api-proxy/app.conf.yaml"
 fi
 
 function echo_err() {
@@ -46,8 +46,8 @@ function usage() {
     echo "Prepare linux user for use docker proxy"
     echo "Create .docker_bash_alias in home directory"
     echo "and write source .docker_bash_alias to .bashrc if need"
-    echo "Got users from /etc/docker-proxy/users.conf.yaml"
-    echo "Got proxy address from /etc/docker-proxy/app.conf.yaml"
+    echo "Got users from /etc/docker-api-proxy/users.conf.yaml"
+    echo "Got proxy address from /etc/docker-api-proxy/app.conf.yaml"
     echo "Warning! yq should be installed or passed path via YQ_BIN env"
     echo "Options:"
     echo "  -l|--linux-user USER_NAME - name of linux user to prepare"

@@ -1,5 +1,5 @@
 [Unit]
-Description=Docker proxy with auth
+Description=Docker API proxy with auth
 
 Requires=network.target docker.service
 After=network.target docker.service
@@ -10,12 +10,12 @@ Type=simple
 User=root
 Group=root
 
-RuntimeDirectory=docker-proxy
+RuntimeDirectory=docker-api-proxy
 RuntimeDirectoryMode=0755
 
 WorkingDirectory=/tmp
 
-ExecStart=/usr/local/bin/docker-proxy -c /etc/docker-proxy/app.conf.yaml
+ExecStart=/usr/local/bin/docker-api-proxy -c /etc/docker-api-proxy/app.conf.yaml
 
 Restart=always
 RestartSec=5

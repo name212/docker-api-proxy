@@ -1,7 +1,7 @@
 ## For use proxy you should:
 ##   Pass env DOCKER_HOST with address to proxy (see unixSocketPath/bindAddress params)
 ##     If you use unixSocketPath, DOCKER_HOST should contains prefix unix:// like
-##       unix:///run/docker-api-proxy.socket
+##       unix:///run/docker-api-proxy/docker-api-proxy.socket
 ##     If you use bindAddress, DOCKER_HOST should contains prefix tcp:// like
 ##       tcp://127.0.0.1:8081
 ##   Pass env DOCKER_CUSTOM_HEADERS with X-Auth-Token header. Header value is user token from usersConfigPath
@@ -23,7 +23,7 @@ unixSocketPath: "/run/docker-api-proxy/docker-api-proxy.socket"
 
 ## Users config file
 ## See ./users.conf.yaml for example
-usersConfigPath: "/etc/docker-proxy/users.conf.yaml"
+usersConfigPath: "/etc/docker-api-proxy/users.conf.yaml"
 
 ## Log level of proxy
 ## Can be:

@@ -1,2 +1,3 @@
-# docker-poxy
-Docker proxy server with auth
+# docker-api-proxy
+
+Docker API proxy server with auth

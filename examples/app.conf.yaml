@@ -23,10 +23,10 @@ unixSocketPath: /run/docker-api-proxy/docker-api-proxy.socket
 
 ## Users config file
 ## See ./users.conf.yaml for example
-usersConfigPath: "/etc/docker-proxy/users.yaml"
+usersConfigPath: "/etc/docker-api-proxy/users.yaml"
 
 ## Write proxy pid to file is passed
-# pidFile: "/run/docker-proxy/docker-proxy.pid"
+# pidFile: "/run/docker-api-proxy/docker-api-proxy.pid"
 
 ## Log level of proxy
 ## Can be:

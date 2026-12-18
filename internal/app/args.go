@@ -21,7 +21,7 @@ func usage() {
 	fmt.Fprintf(os.Stderr, "Usage of %s:\n", os.Args[0])
 	flag.PrintDefaults()
 	fmt.Fprintf(os.Stderr, `
-For use docker-proxy for docker-cli you should:
+For use docker-api-proxy for docker-cli you should:
   Pass env DOCKER_HOST with address to proxy (see unixSocketPath/bindAddress params)
     If you use unixSocketPath, DOCKER_HOST should contains prefix unix:// like
       unix:///run/docker-api-proxy.socket
