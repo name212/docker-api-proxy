@@ -17,6 +17,10 @@ import (
 	"github.com/name212/docker-api-proxy/pkg/utils/permissions"
 )
 
+var (
+	Version = "dev"
+)
+
 func usage() {
 	fmt.Fprintf(os.Stderr, "Usage of %s:\n", os.Args[0])
 	flag.PrintDefaults()
@@ -83,6 +87,9 @@ func GetProxyConfigFromArgs(ctx context.Context) (*proxy.Config, *auth.Authorize
 	argsAppConfig := appConfig
 	logConf := &loggerConfig{}
 
+	var showVersion bool
+
+	flag.BoolVarP(&showVersion, "version", "v", false, "Show version and exit")
 	flag.StringVar(&appConfig.PIDFIle, "server-pid-file", "", "same pidFile in proxy config")
 	flag.StringVar(&appConfig.UnixSocketPath, "server-unix-socket-path", "", "same unixSocketPath in proxy config")
 	flag.StringVar(&appConfig.BindAddress, "server-bind-address", "", "same bindAddress in proxy config")
@@ -92,6 +99,11 @@ func GetProxyConfigFromArgs(ctx context.Context) (*proxy.Config, *auth.Authorize
 	flag.StringVar(&logConf.format, "log-format", defaultFormatJSON, "same logFormat in proxy config")
 
 	flag.Parse()
+
+	if showVersion {
+		fmt.Printf("%s\n", Version)
+		os.Exit(0)
+	}
 
 	if err := permissions.IsRunAsRoot(); err != nil {
 		return nil, nil, err

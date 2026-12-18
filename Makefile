@@ -9,12 +9,23 @@ export HELP_LIBRARIES_OUT
 export PROJECT_NAME=docker-api-proxy
 export GO_TARGET=./cmd
 
+VERSION_TAG = local
+
+ifdef RELEASE_TAG_VERSION
+	VERSION_TAG = $(RELEASE_TAG_VERSION)
+endif
+
 ##@ Docker API proxy
 
 TEST_TMP_DIR = $(CURDIR)/.tmp
 
 define BUILD_VARIABLES_TEST_ENABLE_SKIP_PERM
-github.com/name212/docker-api-proxy/pkg/utils/permissions.AllowSkipEnv=true
+github.com/name212/docker-api-proxy/pkg/utils/permissions.AllowSkipEnv=true//||\
+github.com/name212/docker-api-proxy/internal/app.Version=$(VERSION_TAG)
+endef
+
+define BUILD_VARIABLES_VERSION
+github.com/name212/docker-api-proxy/internal/app.Version=$(VERSION_TAG)
 endef
 
 .tmp:
@@ -99,7 +110,7 @@ test/run/docker: check/installed/docker ## Run docker cli cmd via proxy
 test/clean: ## Clean temp test directory
 	@rm -rfv "$(TEST_TMP_DIR)"
 
-release/build: go/build/linux/all ## Build release binaries
+release/build: export GO_BUILD_VARIABLES = ${BUILD_VARIABLES_VERSION}
 release/build: go/build/linux/all ## Build release binaries
 
 _release/prepare/artifacts:
