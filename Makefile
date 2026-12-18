@@ -6,15 +6,15 @@ export HELP_LIBRARIES_FIRST
 HELP_LIBRARIES_OUT := $(_INC_MK_GO_ROOT_DIR)
 export HELP_LIBRARIES_OUT
 
-export PROJECT_NAME=docker-proxy
+export PROJECT_NAME=docker-api-proxy
 export GO_TARGET=./cmd
 
-##@ Docker proxy
+##@ Docker API proxy
 
 TEST_TMP_DIR = $(CURDIR)/.tmp
 
 define BUILD_VARIABLES_TEST_ENABLE_SKIP_PERM
-github.com/name212/docker-proxy/pkg/utils/permissions.AllowSkipEnv=true
+github.com/name212/docker-api-proxy/pkg/utils/permissions.AllowSkipEnv=true
 endef
 
 .tmp:
@@ -101,12 +101,12 @@ test/clean: ## Clean temp test directory
 
 release/build: go/build/linux/all ## Build release binaries
 
-release/local: export RELEASE_NAME = docker-proxy-local
+release/local: export RELEASE_NAME = docker-api-proxy-local
 release/local: export ADDITIONAL_ARTIFACTS_DIR = $(CURDIR)/install
 release/local: clean/release go/test release/build common/release ## Prepare local release artifact
 
-# rm -fv /home/ubuntu/docker-proxy-linux-amd64.tar.gz && rm -fv /root/docker-proxy-linux-amd64.tar.gz && rm -rvf /root/docker-proxy && cd /root
-# cp /home/ubuntu/docker-proxy-linux-amd64.tar.gz /root/ && cd /root && mkdir -p ./docker-proxy && tar -xvf ./docker-proxy-linux-amd64.tar.gz -C ./docker-proxy && cd ./docker-proxy
+# rm -fv /home/ubuntu/docker-api-proxy-linux-amd64.tar.gz && rm -fv /root/docker-api-proxy-linux-amd64.tar.gz && rm -rvf /root/docker-api-proxy && cd /root
+# cp /home/ubuntu/docker-api-proxy-linux-amd64.tar.gz /root/ && cd /root && mkdir -p ./docker-api-proxy && tar -xvf ./docker-api-proxy-linux-amd64.tar.gz -C ./docker-api-proxy && cd ./docker-api-proxy
 release/local/deploy/amd64: ## Copy linux/amd64 tar release to remote host to /home/$REMOTE_USER/
 	@##~ REMOTE_USER=NAME - remote user name
 	@##~ REMOTE_IP=IP - remote IP to copy
@@ -117,7 +117,7 @@ release/local/deploy/amd64: ## Copy linux/amd64 tar release to remote host to /h
 	if [ -z "$$REMOTE_IP" ]; then \
 		exit_with_err "REMOTE_IP not passed"; \
 	fi; \
-	release_file="$(CURDIR)/.release/docker-proxy-local/docker-proxy-linux-amd64.tar.gz"; \
+	release_file="$(CURDIR)/.release/docker-api-proxy-local/docker-api-proxy-linux-amd64.tar.gz"; \
 	if [ ! -f "$$release_file" ]; then \
 		exit_with_err "Release file '$$release_file' not found or not file"; \
 	fi; \

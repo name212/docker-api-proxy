@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/name212/docker-proxy/pkg/auth"
-	"github.com/name212/docker-proxy/pkg/auth/users"
-	"github.com/name212/docker-proxy/pkg/utils/request"
+	"github.com/name212/docker-api-proxy/pkg/auth"
+	"github.com/name212/docker-api-proxy/pkg/auth/users"
+	"github.com/name212/docker-api-proxy/pkg/utils/request"
 )
 
 const (

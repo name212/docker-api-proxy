@@ -40,6 +40,6 @@ func (p *Proxy) initRoutes(ctx context.Context) {
 	})
 
 	p.router.NotFound(func(w http.ResponseWriter, r *http.Request) {
-		writeInternalServerErrorResponse("docker-proxy: router not handle request", w, r, p.logger)
+		writeInternalServerErrorResponse("docker-api-proxy: router not handle request", w, r, p.logger)
 	})
 }

@@ -11,7 +11,7 @@ if [ -z "${FORCE_DO:-}" ]; then
     FORCE_DO=""
 fi
 
-CONST_SYSTEMD_SERVICE_NAME="docker-proxy.service"
+CONST_SYSTEMD_SERVICE_NAME="docker-api-proxy.service"
 
 function force_enabled() {
     if [[ "$FORCE_DO" == "true" ]]; then
@@ -171,36 +171,36 @@ function post_systemd() {
 }
 
 function copy_execs() {
-    echo_info "Copy docker-proxy exec..."
+    echo_info "Copy docker-api-proxy exec..."
 
-    local exec_src="${WORKING_DIR}/docker-proxy"
-    local exec_dest="/usr/local/bin/docker-proxy"
+    local exec_src="${WORKING_DIR}/docker-api-proxy"
+    local exec_dest="/usr/local/bin/docker-api-proxy"
 
     if [ ! -f "$exec_src" ]; then
-        exit_with_err "Source docker proxy exec not found or not file"
+        exit_with_err "Source docker api proxy exec not found or not file"
     fi
 
-    echo_info "Copy docker-proxy exec from '$exec_src' to '$exec_dest'"
+    echo_info "Copy docker-api-proxy exec from '$exec_src' to '$exec_dest'"
 
     if ! cp "$exec_src" "$exec_dest"; then
-        exit_with_err "Cannot copy docker-proxy exec from '$exec_src' to '$exec_dest'"
+        exit_with_err "Cannot copy docker-api-proxy exec from '$exec_src' to '$exec_dest'"
     fi
 
     change_permissions "$exec_dest" "755"
 
-    echo_info "Copy proxy-docker-prepare-user exec..."
+    echo_info "Copy docker-api-proxy-prepare-user exec..."
 
-    local prepare_user_src="${WORKING_DIR}/proxy-docker-prepare-user.sh"
-    local prepare_user_dest="/usr/local/bin/proxy-docker-prepare-user"
+    local prepare_user_src="${WORKING_DIR}/docker-api-proxy-prepare-user.sh"
+    local prepare_user_dest="/usr/local/bin/docker-api-proxy-prepare-user"
 
-     if [ ! -f "$prepare_user_src" ]; then
-        exit_with_err "Source proxy-docker-prepare-user exec not found or not file"
+    if [ ! -f "$prepare_user_src" ]; then
+        exit_with_err "Source docker-api-proxy-prepare-user exec not found or not file"
     fi
 
-    echo_info "Copy proxy-docker-prepare-user exec from '$prepare_user_src' to '$prepare_user_dest'"
+    echo_info "Copy docker-api-proxy-prepare-user exec from '$prepare_user_src' to '$prepare_user_dest'"
 
     if ! cp "$prepare_user_src" "$prepare_user_dest"; then
-        exit_with_err "Cannot copy docker-proxy exec from '$exec_src' to '$exec_dest'"
+        exit_with_err "Cannot copy docker-api-proxy-prepare-user exec from '$prepare_user_src' to '$prepare_user_dest'"
     fi
 
     change_permissions "$prepare_user_dest" "755"

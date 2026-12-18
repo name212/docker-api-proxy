@@ -10,7 +10,7 @@ import (
 	"maps"
 	"slices"
 
-	"github.com/name212/docker-proxy/pkg/auth/roles"
+	"github.com/name212/docker-api-proxy/pkg/auth/roles"
 )
 
 type InMemoryRolesConsumer struct {

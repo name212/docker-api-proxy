@@ -17,7 +17,7 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/name212/govalue"
 
-	"github.com/name212/docker-proxy/pkg/auth"
+	"github.com/name212/docker-api-proxy/pkg/auth"
 )
 
 type Proxy struct {

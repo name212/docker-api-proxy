@@ -13,8 +13,8 @@ import (
 
 	"github.com/name212/govalue"
 
-	"github.com/name212/docker-proxy/pkg/utils/pool"
-	"github.com/name212/docker-proxy/pkg/utils/request"
+	"github.com/name212/docker-api-proxy/pkg/utils/pool"
+	"github.com/name212/docker-api-proxy/pkg/utils/request"
 )
 
 type (

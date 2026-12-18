@@ -10,8 +10,8 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/name212/docker-proxy/internal/app"
-	"github.com/name212/docker-proxy/internal/proxy"
+	"github.com/name212/docker-api-proxy/internal/app"
+	"github.com/name212/docker-api-proxy/internal/proxy"
 )
 
 func main() {
