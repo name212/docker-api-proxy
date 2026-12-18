@@ -6,11 +6,6 @@ on:
         required: true
         type: string
       
-      notes:
-        description: 'Release notes'
-        required: true
-        type: string
-      
 jobs:
   release:
     name: "Release application"
@@ -24,11 +19,13 @@ jobs:
       uses: name212/action-dynamic-uses@81dc7108cd5145a4faec93ec0df1c643e34cbf79 # v4
       with:
         uses: 'dir:makefile-go/.github/actions/release'
+        checkout_ref: main
         with: |
           token: ${{ secrets.GITHUB_TOKEN }}
           target_ref: "main"
           project: "docker-api-proxy"
           build_target: "release/build"
           run_tests: "yes"
+          prepare_artifacts: "make::_release/prepare/artifacts"
           release_name: ${{ steps.release_name.outputs.tag }}
-          release_notes: ${{ inputs.notes }}
+          release_notes: "md_file::Changelogs/${{ steps.release_name.outputs.tag }}.md"
