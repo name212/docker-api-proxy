@@ -8,7 +8,7 @@ on:
       
 jobs:
   release:
-    name: "Release application"
+    name: "Release docker proxy ${{ inputs.tag }}"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -27,5 +27,5 @@ jobs:
           build_target: "release/build"
           run_tests: "yes"
           prepare_artifacts: "make::_release/prepare/artifacts"
-          release_name: ${{ steps.release_name.outputs.tag }}
-          release_notes: "md_file::Changelogs/${{ steps.release_name.outputs.tag }}.md"
+          release_name: ${{ inputs.tag }}
+          release_notes: "md_file::Changelogs/${{ inputs.tag }}.md"
