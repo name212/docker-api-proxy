@@ -27,7 +27,7 @@ jobs:
         with: |
           token: ${{ secrets.GITHUB_TOKEN }}
           target_ref: "main"
-          project: "app"
+          project: "docker-api-proxy"
           build_target: "release/build"
           run_tests: "yes"
           release_name: ${{ steps.release_name.outputs.tag }}
