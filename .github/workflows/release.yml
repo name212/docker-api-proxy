@@ -1,3 +1,4 @@
+name: "Release docker api proxy"
 on:
   workflow_dispatch:
     inputs:
@@ -8,7 +9,7 @@ on:
       
 jobs:
   release:
-    name: "Release docker proxy ${{ inputs.tag }}"
+    name: "Release docker api proxy ${{ inputs.tag }}"
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
