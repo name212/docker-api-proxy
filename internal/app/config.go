@@ -12,10 +12,10 @@ import (
 
 	yaml "github.com/goccy/go-yaml"
 
-	initauth "github.com/name212/docker-proxy/internal/auth"
-	"github.com/name212/docker-proxy/internal/proxy"
-	"github.com/name212/docker-proxy/pkg/auth"
-	"github.com/name212/docker-proxy/pkg/utils/permissions"
+	"github.com/name212/docker-api-proxy/internal/proxy"
+	initauth "github.com/name212/docker-api-proxy/internal/auth"
+	"github.com/name212/docker-api-proxy/pkg/auth"
+	"github.com/name212/docker-api-proxy/pkg/utils/permissions"
 )
 
 const DefaultDockerUNIXSocket = "/run/docker.sock"

@@ -9,10 +9,10 @@ import (
 	"slices"
 	"time"
 
-	"github.com/name212/docker-proxy/pkg/auth/roles"
-	"github.com/name212/docker-proxy/pkg/auth/users"
-	"github.com/name212/docker-proxy/pkg/utils/errors"
-	ustrings "github.com/name212/docker-proxy/pkg/utils/strings"
+	"github.com/name212/docker-api-proxy/pkg/auth/roles"
+	"github.com/name212/docker-api-proxy/pkg/auth/users"
+	"github.com/name212/docker-api-proxy/pkg/utils/errors"
+	ustrings "github.com/name212/docker-api-proxy/pkg/utils/strings"
 )
 
 var (

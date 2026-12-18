@@ -10,8 +10,8 @@ import (
 	"net/url"
 	"regexp"
 
-	"github.com/name212/docker-proxy/pkg/auth/roles"
-	"github.com/name212/docker-proxy/pkg/auth/users"
+	"github.com/name212/docker-api-proxy/pkg/auth/roles"
+	"github.com/name212/docker-api-proxy/pkg/auth/users"
 )
 
 var (

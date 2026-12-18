@@ -6,8 +6,8 @@ package auth
 import (
 	"net/http"
 
-	"github.com/name212/docker-proxy/pkg/auth/roles"
-	"github.com/name212/docker-proxy/pkg/utils/re"
+	"github.com/name212/docker-api-proxy/pkg/auth/roles"
+	"github.com/name212/docker-api-proxy/pkg/utils/re"
 )
 
 var (
@@ -98,8 +98,8 @@ func getDefaultRoles() roles.RolesMap {
 	)
 
 	return roles.RolesMap{
-		"healthChecker": healthChecker,
+		"healthChecker":   healthChecker,
 		"composeDeployer": composeDeployer,
-		"root":          root,
+		"root":            root,
 	}
 }

@@ -7,8 +7,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/name212/docker-proxy/pkg/utils/errors"
-	"github.com/name212/docker-proxy/pkg/utils/re"
+	"github.com/name212/docker-api-proxy/pkg/utils/errors"
+	"github.com/name212/docker-api-proxy/pkg/utils/re"
 )
 
 var (

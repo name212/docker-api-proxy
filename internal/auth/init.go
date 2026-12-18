@@ -9,8 +9,8 @@ import (
 	"regexp"
 	"sync/atomic"
 
-	"github.com/name212/docker-proxy/pkg/auth"
-	authconsumers "github.com/name212/docker-proxy/pkg/auth/consumers/mem"
+	"github.com/name212/docker-api-proxy/pkg/auth"
+	authconsumers "github.com/name212/docker-api-proxy/pkg/auth/consumers/mem"
 )
 
 type RolesDescriptorI interface {

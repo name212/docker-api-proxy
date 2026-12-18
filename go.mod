@@ -1,4 +1,4 @@
-module github.com/name212/docker-proxy
+module github.com/name212/docker-api-proxy
 
 go 1.26.3
 

@@ -7,8 +7,8 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/name212/docker-proxy/pkg/auth/users"
-	"github.com/name212/docker-proxy/pkg/utils/errors"
+	"github.com/name212/docker-api-proxy/pkg/auth/users"
+	"github.com/name212/docker-api-proxy/pkg/utils/errors"
 )
 
 type InMemoryUsersConsumer struct {

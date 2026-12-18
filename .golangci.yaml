@@ -122,7 +122,7 @@ formatters:
         - localmodule
     goimports:
       local-prefixes:
-        - github.com/name212/docker-proxy
+        - github.com/name212/docker-api-proxy
   exclusions:
     generated: lax
     paths:

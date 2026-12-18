@@ -11,10 +11,10 @@ import (
 
 	flag "github.com/spf13/pflag"
 
-	initauth "github.com/name212/docker-proxy/internal/auth"
-	"github.com/name212/docker-proxy/internal/proxy"
-	"github.com/name212/docker-proxy/pkg/auth"
-	"github.com/name212/docker-proxy/pkg/utils/permissions"
+	initauth "github.com/name212/docker-api-proxy/internal/auth"
+	"github.com/name212/docker-api-proxy/internal/proxy"
+	"github.com/name212/docker-api-proxy/pkg/auth"
+	"github.com/name212/docker-api-proxy/pkg/utils/permissions"
 )
 
 func usage() {
@@ -24,7 +24,7 @@ func usage() {
 For use docker-proxy for docker-cli you should:
   Pass env DOCKER_HOST with address to proxy (see unixSocketPath/bindAddress params)
     If you use unixSocketPath, DOCKER_HOST should contains prefix unix:// like
-      unix:///run/docker-proxy.socket
+      unix:///run/docker-api-proxy.socket
     If you use bindAddress, DOCKER_HOST should contains prefix tcp:// like
       tcp://127.0.0.1:8081
   Pass env DOCKER_CUSTOM_HEADERS with X-Auth-Token header. Header value is user token from usersConfigPath

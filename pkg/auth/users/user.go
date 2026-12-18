@@ -10,7 +10,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/name212/docker-proxy/pkg/utils/errors"
+	"github.com/name212/docker-api-proxy/pkg/utils/errors"
 )
 
 const defaultOrder int = 999999
