@@ -110,7 +110,7 @@ test/run/docker: check/installed/docker ## Run docker cli cmd via proxy
 TEST_E2E_COMPOSE_FILE = $(CURDIR)/e2e/compose/docker-compose.yaml
 
 test/e2e/compose-deployer: export SKIP_CHECK_PERMISSIONS = true
-test/e2e/compose-deployer: check/installed/docker/compose test/clean clean/build test/build .tmp ## Run e2e tests for composeDeployer role
+test/e2e/compose-deployer: check/installed/docker/compose install/jq test/clean clean/build test/build .tmp ## Run e2e tests for composeDeployer role
 	@${INCLUDE_BUILD_OUT_NAME} \
 	${INCLUDE_DOCKER_COMPOSE_UTILS} \
 	bin_name=""; \
