@@ -20,3 +20,50 @@ jobs:
         checkout_ref: ${{ github.event.pull_request.head.sha }}
         with: |
           tests_parallelism: "false"
+
+  e2e:
+    name: "Run e2e tests"
+    
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - &checkout_step
+        name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: "recursive"
+          ref: ${{ github.event.pull_request.head.sha }}
+
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - name: Run composeDeployer e2e tests
+        run: make test/e2e/compose-deployer
+
+      - name: Cleanup test containers and volumes on failure
+        if: failure()
+        run: docker compose -f test/compose/docker-compose.yaml down -v --remove-orphans || true
+
+  tag:
+    name: "Check tag incremented in README"
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+    - *checkout_step
+
+    - name: Get PR labels
+      id: labels
+      uses: joerick/pr-labels-action@0543b277721e852d821c6738d449f2f4dea03d5f #v1.0.9
+    
+    - name: "Check"
+      if: contains(steps.labels.outputs.labels, ' skip-check-tag ') == false
+      env:
+        TAG_COUNT: "3"
+        # ADDITIONAL_README_FILES: ".github/actions/1/README.md=1,.github/actions/1/README.md=5"
+      run: make makefile.inc/readme/check/tag-incremented

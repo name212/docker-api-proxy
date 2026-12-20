@@ -1,0 +1,31 @@
+services:
+  backend:
+    image: ghcr.io/linuxserver/baseimage-alpine:3.20
+    command: ["sh", "-c", "mkdir -p /data && touch /data/ready && sleep infinity"]
+    volumes:
+      - test-data:/data
+    healthcheck:
+      test: ["CMD", "test", "-f", "/data/ready"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+      start_period: 1s
+    networks:
+      - test-net
+
+  frontend:
+    image: ghcr.io/linuxserver/baseimage-alpine:3.20
+    command: ["sh", "-c", "cat /data/ready && sleep infinity"]
+    volumes:
+      - test-data:/data:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - test-net
+
+volumes:
+  test-data:
+
+networks:
+  test-net:
