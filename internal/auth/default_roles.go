@@ -51,7 +51,7 @@ func getDefaultRoles() roles.RolesMap {
 				getHeadOnly,
 			),
 			roles.NewAllowPath(
-				re.MustCompile(`^/images/(json|[^/]+/json)$`),
+				re.MustCompile(`^/images/(json|.+/json)$`),
 				getOnly,
 			),
 			roles.NewAllowPath(
@@ -59,11 +59,19 @@ func getDefaultRoles() roles.RolesMap {
 				postOnly,
 			),
 			roles.NewAllowPath(
+				re.MustCompile(`^/distribution/.+/json$`),
+				getOnly,
+			),
+			roles.NewAllowPath(
 				re.MustCompile(`^/networks(/[^/]+)?$`),
 				roles.CreateMethodsOneRegexp([]string{
 					http.MethodGet,
 					http.MethodDelete,
 				}),
+			),
+			roles.NewAllowPath(
+				re.MustCompile(`^/networks/[^/]+/(connect|disconnect)$`),
+				postOnly,
 			),
 			roles.NewAllowPath(
 				re.MustCompile(`^/networks/create$`),
@@ -92,6 +100,10 @@ func getDefaultRoles() roles.RolesMap {
 			roles.NewAllowPath(
 				re.MustCompile(`^/containers/[^/]+$`),
 				deleteOnly,
+			),
+			roles.NewAllowPath(
+				re.MustCompile(`^/events$`),
+				getOnly,
 			),
 		},
 		healthChecker,

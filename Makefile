@@ -105,7 +105,81 @@ test/run/docker: check/installed/docker ## Run docker cli cmd via proxy
 	fi; \
 	export DOCKER_HOST="$$addr"; \
 	export DOCKER_CUSTOM_HEADERS="X-Auth-Token=$$token"; \
-	$$RUN_CMD	
+	$$RUN_CMD
+
+TEST_E2E_COMPOSE_FILE = $(CURDIR)/e2e/compose/docker-compose.yaml
+
+test/e2e/compose-deployer: export SKIP_CHECK_PERMISSIONS = true
+test/e2e/compose-deployer: check/installed/docker/compose test/clean clean/build test/build .tmp ## Run e2e tests for composeDeployer role
+	@${INCLUDE_BUILD_OUT_NAME} \
+	${INCLUDE_DOCKER_COMPOSE_UTILS} \
+	bin_name=""; \
+	if ! bin_name="$$(build_out_name)"; then \
+		exit 1; \
+	fi; \
+	proxy_sock="$(TEST_TMP_DIR)/proxy.sock"; \
+	users_cfg="$(TEST_TMP_DIR)/users.yaml"; \
+	proxy_cfg="$(TEST_TMP_DIR)/conf.yaml"; \
+	proxy_log="$(TEST_TMP_DIR)/proxy.log"; \
+	test_token="e2e-compose-secret-token"; \
+	printf 'users:\n  - name: deployer\n    token: %s\n    roles:\n      - composeDeployer\n' "$$test_token" > "$$users_cfg"; \
+	printf 'unixSocketPath: %s\nusersConfigPath: %s\nlogLevel: debug\n' "$$proxy_sock" "$$users_cfg" > "$$proxy_cfg"; \
+	"$(BUILD_PATH)/$${bin_name}" -c "$$proxy_cfg" > "$$proxy_log" 2>&1 & \
+	proxy_pid=$$!; \
+	cleanup() { \
+		kill "$$proxy_pid" 2>/dev/null || true; \
+		wait "$$proxy_pid" 2>/dev/null || true; \
+		unset DOCKER_HOST DOCKER_CUSTOM_HEADERS; \
+		docker compose -f "$(TEST_E2E_COMPOSE_FILE)" down -v --remove-orphans >/dev/null 2>&1 || true; \
+	}; \
+	trap cleanup EXIT; \
+	for i in $$(seq 1 30); do \
+		if [ -S "$$proxy_sock" ]; then break; fi; \
+		sleep 0.2; \
+	done; \
+	if [ ! -S "$$proxy_sock" ]; then \
+		cat "$$proxy_log" >&2; \
+		exit_with_err "Proxy socket $$proxy_sock was not created"; \
+	fi; \
+	export DOCKER_HOST="unix://$$proxy_sock"; \
+	export DOCKER_CUSTOM_HEADERS="X-Auth-Token=$$test_token"; \
+	export COMPOSE_FILE="$(TEST_E2E_COMPOSE_FILE)"; \
+	echo_info "=== 1. Up compose ==="; \
+	if ! $(MAKE) docker/compose/run; then \
+		cat "$$proxy_log" >&2; \
+		exit_with_err "Failed to up compose"; \
+	fi; \
+	echo_info "=== 2. Restart compose (re-run) ==="; \
+	if ! $(MAKE) docker/compose/run; then \
+		cat "$$proxy_log" >&2; \
+		exit_with_err "Failed to restart compose"; \
+	fi; \
+	echo_info "=== 3. Verify logs are forbidden ==="; \
+	if docker compose -f "$(TEST_E2E_COMPOSE_FILE)" logs >/dev/null 2>&1; then \
+		exit_with_err "SECURITY FAIL: compose logs succeeded, but must be forbidden!"; \
+	fi; \
+	echo_info "OK: logs rejected"; \
+	echo_info "=== 4. Verify exec is forbidden ==="; \
+	if docker compose -f "$(TEST_E2E_COMPOSE_FILE)" exec -T backend true >/dev/null 2>&1; then \
+		exit_with_err "SECURITY FAIL: compose exec succeeded, but must be forbidden!"; \
+	fi; \
+	echo_info "OK: exec rejected"; \
+	echo_info "=== 5. Verify build is forbidden ==="; \
+	if printf 'services:\n  backend:\n    build:\n      dockerfile_inline: "FROM ghcr.io/linuxserver/baseimage-alpine:3.20"\n' | docker compose -f "$(TEST_E2E_COMPOSE_FILE)" -f - build >/dev/null 2>&1; then \
+		exit_with_err "SECURITY FAIL: compose build succeeded, but must be forbidden!"; \
+	fi; \
+	echo_info "OK: build rejected"; \
+	echo_info "=== 6. Verify volume deletion is forbidden ==="; \
+	if COMPOSE_REMOVE_VOLUMES=true $(MAKE) docker/compose/stop >/dev/null 2>&1; then \
+		exit_with_err "SECURITY FAIL: compose stop with volume removal succeeded, but must be forbidden!"; \
+	fi; \
+	echo_info "OK: volume removal rejected"; \
+	echo_info "=== 7. Stop compose (without removing volumes) ==="; \
+	if ! $(MAKE) docker/compose/stop; then \
+		cat "$$proxy_log" >&2; \
+		exit_with_err "Failed to stop compose"; \
+	fi; \
+	echo_info "All composeDeployer e2e tests passed!"
 
 test/clean: ## Clean temp test directory
 	@rm -rfv "$(TEST_TMP_DIR)"
