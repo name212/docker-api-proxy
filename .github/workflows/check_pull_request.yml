@@ -50,7 +50,7 @@ jobs:
 
   tag:
     name: "Check tag incremented in README"
-    
+
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
@@ -64,6 +64,6 @@ jobs:
     - name: "Check"
       if: contains(steps.labels.outputs.labels, ' skip-check-tag ') == false
       env:
-        TAG_COUNT: "5"
+        TAG_COUNT: "3"
         # ADDITIONAL_README_FILES: ".github/actions/1/README.md=1,.github/actions/1/README.md=5"
       run: make makefile.inc/readme/check/tag-incremented
